@@ -7,8 +7,8 @@ use Yii;
 class FileHelper
 {
     /**
-     * Name under which an upload is stored in common/dokumen. Never the name of an existing file,
-     * because that would replace the PDF of another document.
+     * Name under which an upload is stored in common/dokumen or common/uploads/rancangan.
+     * Never the name of an existing file, because that would replace the file of another document.
      */
     public static function sanitizeFilename($filename, $allowedExtensions = ['jpg', 'jpeg', 'png', 'pdf'])
     {
@@ -20,9 +20,10 @@ class FileHelper
         // data_lampiran.dokumen_lampiran holds 255 characters
         $base = trim(mb_substr($base, 0, 200), ' .-') ?: 'dokumen';
 
-        $folder = Yii::getAlias('@common/dokumen/');
+        $dokumen = Yii::getAlias('@common/dokumen/');
+        $rancangan = Yii::getAlias('@common/uploads/rancangan/');
         $name = "$base.$extension";
-        for ($i = 2; file_exists($folder . $name); $i++) {
+        for ($i = 2; file_exists($dokumen . $name) || file_exists($rancangan . $name); $i++) {
             $name = "$base-$i.$extension";
         }
 
