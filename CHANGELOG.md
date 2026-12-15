@@ -1,3 +1,10 @@
+## [4.18.6](https://github.com/bphndigitalservice/ildis/compare/v4.18.5...v4.18.6) (2026-12-15)
+
+### Bug Fixes
+
+* **unggahan:** cegah berkas lama tertimpa nama yang sama ([cd6cab6](https://github.com/bphndigitalservice/ildis/commit/cd6cab644eb6da2ad4b38146c25b062490d10f54))
+* **unggahan:** cegah berkas lama tertimpa nama yang sama ([#71](https://github.com/bphndigitalservice/ildis/issues/71)) ([f7dd3e5](https://github.com/bphndigitalservice/ildis/commit/f7dd3e5e5a7eec11e00a3c391c2ead97350f7fdd))
+
 ## [4.18.5](https://github.com/bphndigitalservice/ildis/compare/v4.18.4...v4.18.5) (2026-11-08)
 
 ## [4.18.4](https://github.com/bphndigitalservice/ildis/compare/v4.18.3...v4.18.4) (2026-10-22)
