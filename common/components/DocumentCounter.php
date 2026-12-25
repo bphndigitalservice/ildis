@@ -67,6 +67,20 @@ class DocumentCounter
             ->exists();
     }
 
+    /**
+     * False for a file that only belongs to documents that aren't published (yet).
+     */
+    public static function isFilePublic(string $filename): bool
+    {
+        $filename = basename($filename);
+        $documents = Dokumen::find()->where(['or',
+            ['abstrak' => $filename],
+            ['id' => DataLampiran::find()->select('id_dokumen')->where(['dokumen_lampiran' => $filename])],
+        ]);
+
+        return !(clone $documents)->exists() || $documents->andWhere(['is_publish' => 1])->exists();
+    }
+
     public static function assertFileBelongsToDocument(int $documentId, string $filename): void
     {
         if (!self::fileBelongsToDocument($documentId, $filename)) {

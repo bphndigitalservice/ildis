@@ -2,6 +2,7 @@
 
 namespace backend\controllers;
 
+use backend\web\components\FileHelper;
 use Yii;
 use backend\models\FrontendConfig;
 use backend\models\search\FrontendConfigSearch;
@@ -120,7 +121,7 @@ class FrontendConfigController extends Controller
 
             $image = UploadedFile::getInstance($model, 'isi_konfig');
             if (!empty($image)) {
-                $model->isi_konfig =  strtolower(preg_replace('/[^a-zA-Z0-9-_\.]/', '', $image->name));
+                $model->isi_konfig = FileHelper::sanitizeFilename($image->name);
                 $path = Yii::getAlias('@common') . '/dokumen/' . $model->isi_konfig;
                 $image->saveAs($path);
             }

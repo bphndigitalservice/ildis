@@ -2,6 +2,7 @@
 
 namespace backend\controllers;
 
+use backend\web\components\FileHelper;
 use Yii;
 use backend\models\DokumenJdih;
 use backend\models\Eksemplar;
@@ -87,7 +88,7 @@ class VerifikasiController extends Controller
 
             $abstrak = UploadedFile::getInstance($model, 'abstrak');
             if (!empty($abstrak)) {
-                $model->abstrak =  strtolower(preg_replace('/[^a-zA-Z0-9-_\.]/', '', $abstrak->name));
+                $model->abstrak = FileHelper::sanitizeFilename($abstrak->name);
                 $path = Yii::getAlias('@common') . '/dokumen/' . $model->abstrak;
                 $abstrak->saveAs($path);
             } else {

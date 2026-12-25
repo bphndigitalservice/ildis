@@ -279,7 +279,7 @@ class DokumenController extends Controller
      */
     protected function findModel($id)
     {
-        if (($model = Dokumen::findOne($id)) !== null) {
+        if (($model = Dokumen::findOne(['id' => $id, 'is_publish' => 1])) !== null) {
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -300,6 +300,10 @@ class DokumenController extends Controller
 
     public function actionDownload($id, $docId = null)
     {
+        if (!DocumentCounter::isFilePublic($id)) {
+            throw new NotFoundHttpException('File tidak ditemukan.');
+        }
+
         if ($docId !== null) {
             DocumentCounter::assertFileBelongsToDocument((int) $docId, $id);
             DocumentCounter::recordDownload((int) $docId);
