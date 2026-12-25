@@ -1,3 +1,9 @@
+## [4.18.7](https://github.com/bphndigitalservice/ildis/compare/v4.18.6...v4.18.7) (2026-12-25)
+
+### Bug Fixes
+
+* **security:** harden nginx, logs, uploads, seed roles, and unpublished document access ([9fac526](https://github.com/bphndigitalservice/ildis/commit/9fac526de758c424436e6d7cc8e38b345eb62ef1))
+
 ## [4.18.6](https://github.com/bphndigitalservice/ildis/compare/v4.18.5...v4.18.6) (2026-12-15)
 
 ### Bug Fixes
