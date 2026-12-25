@@ -64,6 +64,8 @@ return [
                 [
                     'class' => 'yii\log\FileTarget',
                     'levels' => ['error', 'warning'],
+                    // $_SERVER holds the database password and the cookie keys, $_COOKIE the session ID
+                    'logVars' => ['_GET'],
                 ],
             ],
         ],

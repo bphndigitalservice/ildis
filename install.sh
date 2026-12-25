@@ -1245,23 +1245,48 @@ server {
     add_header Permissions-Policy "geolocation=self" always;
     add_header Content-Security-Policy "${csp_value}" always;${hsts_header}${real_ip_directives}
 
+    # Folders of the application itself are never web content (the same rules as in
+    # deploy/nginx/jdih.kemenkum.go.id.conf). The first matching "~" rule wins, so they stand before the .php rules.
+    location ~ ^/(console|vendor|environments|backups|node_modules|schema|scripts|docker|deploy|docs|vagrant|tests|runtime)(/|\$) {
+        deny all;
+    }
+
+    location ~ ^/(frontend|backend)/(runtime|config|controllers|models|views|modules|components|tests)(/|\$) {
+        deny all;
+    }
+
+    # In common/ only common/dokumen/ is public
+    location ~ ^/common/(?!dokumen/) {
+        deny all;
+    }
+
+    location ~ ^/(yii|yii_test|init|requirements\.php|index-test\.php|(composer|package|package-lock|skills-lock)\.(json|lock))\$ {
+        deny all;
+    }
+
     location ~ /\.(ht|svn|git|env|DS_Store) {
         deny all;
     }
 
-    location ~* \.(bak|bat|config|sql|fla|md|psd|ini|log|sh|inc|swp|dist)$ {
+    location ~* \.(bak|bat|config|sql|fla|md|psd|ini|log|sh|inc|swp|dist)\$ {
         deny all;
     }
 
-    location ^~ /backend/ {
-        try_files \$uri \$uri/ /backend/index.php\$is_args\$args;
+    # The two entry points of Yii are the only PHP files that run
+    location ~ ^/(backend/)?index\.php\$ {
+        try_files \$uri =404;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
+        fastcgi_pass 127.0.0.1:9000;
+    }
 
-        location ~ \.php\$ {
-            include fastcgi_params;
-            fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
-            fastcgi_pass 127.0.0.1:9000;
-            try_files \$uri =404;
-        }${proxy_headers}
+    location ~* \.(php\d*|phtml|phar|phps)(/|\$) {
+        deny all;
+    }
+
+    # Not "^~": that would switch off all the rules above for /backend/
+    location /backend/ {
+        try_files \$uri \$uri/ /backend/index.php\$is_args\$args;
     }
 
     location = /backend {
@@ -1270,13 +1295,6 @@ server {
 
     location / {
         try_files \$uri \$uri/ /index.php\$is_args\$args;
-    }
-
-    location ~ \.php\$ {
-        include fastcgi_params;
-        fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
-        fastcgi_pass 127.0.0.1:9000;
-        try_files \$uri =404;
     }${proxy_headers}
 }
 NGINXEOF

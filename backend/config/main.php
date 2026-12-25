@@ -83,6 +83,8 @@ return [
                 [
                     'class' => 'yii\log\FileTarget',
                     'levels' => ['error', 'warning'],
+                    // $_SERVER holds the database password and the cookie keys, $_COOKIE the session ID
+                    'logVars' => ['_GET'],
                 ],
                 (YII_DEBUG || filter_var(getenv('YII_DEBUG') ?: '0', FILTER_VALIDATE_BOOLEAN)) ? [
                     'class' => 'yii\log\FileTarget',
