@@ -2,6 +2,8 @@
 
 🇮🇩 ILDIS adalah sistem informasi dokumentasi hukum Indonesia yang dikembangkan untuk membantu anggota JDIHN (Jaringan Dokumentasi dan Informasi Hukum Nasional) mengelola data dokumen hukum secara mandiri, efisien, dan sesuai standar.
 
+><b>Saat ini kami sedang mengembangkan versi "ildis" terbaru. Kami berusaha untuk membuat ildis yang ada pada repository ini, yang kami maintenance, dapat di-migrasi dengan baik pada "ildis" terbaru. Repository akan kami umumkan dalam waktu dekat saat kode sumber kami rasa sudah cukup stabil untuk diuji coba publik</b>
+
 ## Pasang Cepat
 
 Pasang ILDIS dengan satu perintah (memerlukan [Docker](https://docs.docker.com/engine/install/) atau [Podman](https://podman.io/getting-started/installation)):
